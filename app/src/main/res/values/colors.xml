@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pumpkin_orange">#FFFF6B00</color>
+    <color name="night_black">#FF12080A</color>
+    <color name="stem_green">#FF2E7D32</color>
+    <color name="led_red">#FFE53935</color>
+    <color name="led_green">#FF43A047</color>
+    <color name="cream">#FFFFE8CC</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
