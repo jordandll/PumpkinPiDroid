@@ -41,6 +41,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.content.edit
 import com.example.pumpkinpiremote.ui.theme.PumpkinPiRemoteTheme
 import com.example.pumpkinpiremote.ui.theme.SpookyFont
@@ -108,13 +109,14 @@ fun PumpkinPiRemoteApp() {
             Text(
                 text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.headlineLarge.copy(
+                    fontSize = 45.sp,
                     fontFamily = SpookyFont,
-                    shadow = Shadow(
+                    /*shadow = Shadow(
                         color = colors.primary,
                         offset = Offset(0f,0f),
-                        blurRadius = 15f)
+                        blurRadius = 15f)*/
                 ),
-                fontWeight = FontWeight.Bold,
+                // fontWeight = FontWeight.Bold,
                 color = colors.primary,
             )
             Text(
