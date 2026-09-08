@@ -43,6 +43,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
 import com.example.pumpkinpiremote.ui.theme.PumpkinPiRemoteTheme
+import com.example.pumpkinpiremote.ui.theme.SpookyFont
 import kotlinx.coroutines.launch
 
 
@@ -107,7 +108,7 @@ fun PumpkinPiRemoteApp() {
             Text(
                 text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.headlineLarge.copy(
-                    fontFamily = FontFamily.Cursive,
+                    fontFamily = SpookyFont,
                     shadow = Shadow(
                         color = colors.primary,
                         offset = Offset(0f,0f),

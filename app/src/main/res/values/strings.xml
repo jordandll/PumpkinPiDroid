@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">PumpkinPi Remote</string>
+    <string name="host_label">Raspberry Pi host</string>
+    <string name="port_label">Port</string>
+    <string name="tap_an_led">Tap an LED to toggle it on the board</string>
+    <string name="status_idle">Waiting for a tap…</string>
+    <string name="status_sending">Sending %1$s…</string>
+    <string name="status_sent">Toggled %1$s</string>
+    <string name="status_error">Could not reach the Pi: %1$s</string>
+    <string name="board_content_description">PumpkinPi LED board</string>
+</resources>
