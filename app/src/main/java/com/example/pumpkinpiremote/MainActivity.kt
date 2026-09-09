@@ -1,8 +1,8 @@
 package com.example.pumpkinpiremote
 
+import android.R.color
 import android.content.Context
 import android.os.Bundle
-import androidx.core.content.edit
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -31,15 +31,22 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.content.edit
 import com.example.pumpkinpiremote.ui.theme.PumpkinPiRemoteTheme
+import com.example.pumpkinpiremote.ui.theme.SpookyFont
 import kotlinx.coroutines.launch
+
 
 private const val PREFS_NAME = "pumpkinpi"
 private const val PREF_HOST = "host"
@@ -101,8 +108,15 @@ fun PumpkinPiRemoteApp() {
         ) {
             Text(
                 text = stringResource(R.string.app_name),
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.headlineLarge.copy(
+                    fontSize = 45.sp,
+                    fontFamily = SpookyFont,
+                    /*shadow = Shadow(
+                        color = colors.primary,
+                        offset = Offset(0f,0f),
+                        blurRadius = 15f)*/
+                ),
+                // fontWeight = FontWeight.Bold,
                 color = colors.primary,
             )
             Text(
