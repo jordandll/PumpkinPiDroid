@@ -1,6 +1,8 @@
 # PumpkinPi Remote
 
-PumpkinPi Remote is an Android app that controls a PumpkinPi LED board connected to a Raspberry Pi. The app sends LED commands over a TCP connection to a Python server running on the Pi, letting you toggle an LED by tapping its matching LED in the app.
+PumpkinPi Remote is an Android app that controls a PumpkinPi LED board connected to a Raspberry Pi. 
+The app sends LED commands over a TCP connection to a  Python server running on the Pi, letting you 
+toggle an LED by tapping its matching LED in the app.
 
 This app is designed to work with the companion Raspberry Pi scripts in the RemoteRPi project, especially:
 
@@ -22,7 +24,8 @@ Before running the Android app, you need a Raspberry Pi with:
 - Access to the GPIO libraries and any dependencies required by the PumpkinPi scripts
 - The PumpkinPi Python scripts copied onto the Pi and running in the correct directory
 
-The app expects the Pi to be listening for TCP commands from the phone. In practice, that means the Pi must be configured to run the PumpkinPi server script and expose a reachable IP address and port.
+The app expects the Pi to be listening for TCP commands from the phone. In practice, that means the 
+Pi must be configured to run the PumpkinPi server script and expose a reachable IP address and port.
 
 ### Required Python scripts
 
@@ -31,7 +34,8 @@ You will need the Raspberry Pi-side scripts from the companion RemoteRPi project
 - `PumpkinPi/server.py`
 - `PumpkinPi/client.py`
 
-The server script is the one that listens for incoming commands and updates the board. The Android app sends UTF-8 command strings to that server over the network.
+The server script is the one that listens for incoming commands and updates the board. The Android 
+app sends UTF-8 command strings to that server over the network.
 
 ### Android app toolchain
 
@@ -126,4 +130,5 @@ If you are using Android Studio, you can also open the project in Android Studio
 
 ## License
 
-This project is provided as-is for personal/experimental use. Please check the license terms of the Raspberry Pi companion scripts and any hardware-specific libraries before using them in production or public deployments.
+This project is provided as-is for personal/experimental use. Please check the license terms of the 
+Raspberry Pi companion scripts and any hardware-specific libraries before using them in production or public deployments.
