@@ -197,7 +197,7 @@ fun PumpkinPiRemoteApp() {
             )
             Button(
                 onClick = { scope.launch { syncBoard(host, portText) } },
-                enabled = !isBusy,
+                // enabled = !isBusy,
             ) {
                 Text(stringResource(R.string.sync_button))
             }
