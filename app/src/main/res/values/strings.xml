@@ -2,10 +2,15 @@
     <string name="app_name">PumpkinPi Remote</string>
     <string name="host_label">Raspberry Pi host</string>
     <string name="port_label">Port</string>
-    <string name="tap_an_led">Tap an LED to toggle it on the board</string>
-    <string name="status_idle">Waiting for a tap…</string>
+    <string name="tap_an_led">Tap an LED to toggle it, or sync the physical board</string>
+    <string name="status_idle">Board state not synced</string>
     <string name="status_sending">Sending %1$s…</string>
-    <string name="status_sent">Toggled %1$s</string>
-    <string name="status_error">Could not reach the Pi: %1$s</string>
+    <string name="status_sent">Board state synced after toggling %1$s</string>
+    <string name="status_syncing">Checking board state…</string>
+    <string name="status_synced">Board state synced</string>
+    <string name="status_error">Could not sync with the Pi: %1$s</string>
+    <string name="sync_button">Sync board</string>
+    <string name="error_empty_host">Enter the Raspberry Pi host</string>
+    <string name="error_invalid_port">Port must be between 1 and 65535</string>
     <string name="board_content_description">PumpkinPi LED board</string>
 </resources>

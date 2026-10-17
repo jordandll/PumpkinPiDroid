@@ -1,6 +1,5 @@
 package com.example.pumpkinpiremote
 
-import android.R.color
 import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -17,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -46,12 +46,13 @@ import androidx.core.content.edit
 import com.example.pumpkinpiremote.ui.theme.PumpkinPiRemoteTheme
 import com.example.pumpkinpiremote.ui.theme.SpookyFont
 import kotlinx.coroutines.launch
+import java.io.IOException
 
 
 private const val PREFS_NAME = "pumpkinpi"
 private const val PREF_HOST = "host"
 private const val PREF_PORT = "port"
-private const val DEFAULT_HOST = "192.168.1.1"
+private const val DEFAULT_HOST = "192.168.1.125"
 private const val DEFAULT_PORT = "9001"
 
 class MainActivity : ComponentActivity() {
@@ -80,9 +81,43 @@ fun PumpkinPiRemoteApp() {
     val idleStatus = stringResource(R.string.status_idle)
     val sendingTemplate = stringResource(R.string.status_sending)
     val sentTemplate = stringResource(R.string.status_sent)
+    val syncingStatus = stringResource(R.string.status_syncing)
+    val syncedStatus = stringResource(R.string.status_synced)
     val errorTemplate = stringResource(R.string.status_error)
+    val emptyHostError = stringResource(R.string.error_empty_host)
+    val invalidPortError = stringResource(R.string.error_invalid_port)
     var status by remember { mutableStateOf(idleStatus) }
+    var isBusy by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+
+    suspend fun syncBoard(hostValue: String, portValue: String, command: String? = null) {
+        if (isBusy) return
+        isBusy = true
+        status = if (command == null) syncingStatus else sendingTemplate.format(command)
+        try {
+            val port = portValue.toIntOrNull()?.takeIf { it in 1..65535 }
+            if (hostValue.isBlank()) {
+                throw IllegalArgumentException(emptyHostError)
+            }
+            if (port == null) {
+                throw IllegalArgumentException(invalidPortError)
+            }
+
+            if (command != null) PumpkinClient.send(hostValue, port, command)
+            litIds = PumpkinClient.monitor(hostValue, port)
+            status = if (command == null) syncedStatus else sentTemplate.format(command)
+        } catch (e: IOException) {
+            status = errorTemplate.format(e.message ?: e.javaClass.simpleName)
+        } catch (e: IllegalArgumentException) {
+            status = errorTemplate.format(e.message ?: e.javaClass.simpleName)
+        } finally {
+            isBusy = false
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        syncBoard(host, portText)
+    }
 
     LaunchedEffect(host, portText) {
         prefs.edit {
@@ -152,22 +187,20 @@ fun PumpkinPiRemoteApp() {
             PumpkinBoard(
                 litIds = litIds,
                 onLedTapped = { led ->
-                    val port = portText.toIntOrNull() ?: DEFAULT_PORT.toInt()
-                    status = sendingTemplate.format(led.command)
-                    scope.launch {
-                        try {
-                            PumpkinClient.send(host, port, led.command)
-                            litIds = if (led.id in litIds) litIds - led.id else litIds + led.id
-                            status = sentTemplate.format(led.command)
-                        } catch (e: Exception) {
-                            status = errorTemplate.format(e.message ?: e.javaClass.simpleName)
-                        }
+                    if (!isBusy) {
+                        scope.launch { syncBoard(host, portText, led.command) }
                     }
                 },
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth(),
             )
+            Button(
+                onClick = { scope.launch { syncBoard(host, portText) } },
+                enabled = !isBusy,
+            ) {
+                Text(stringResource(R.string.sync_button))
+            }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = status,

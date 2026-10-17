@@ -52,12 +52,14 @@ To build the app from source, you will also need:
 
 1. Clone or copy the Raspberry Pi project files to the Pi.
 2. Place the PumpkinPi scripts in a folder that is easy to run from the command line.
-3. Start the Python server on the Pi, typically something like:
+3. Start the Python server on the Pi, binding to an address reachable from the phone:
 
    ```bash
-   python3 PumpkinPi/server.py
+   python3 PumpkinPi/server.py --host 0.0.0.0 --port 9001
    ```
 
+   The server defaults to `127.0.0.1`, which only accepts connections from the Pi itself.
+   Use the Pi's LAN IP in the app; `0.0.0.0` is the server's bind address, not the app's host.
 4. Make sure the Pi is connected to the same local network as your phone.
 5. Confirm the Pi has a stable IP address (for example, `192.168.1.10`).
 
@@ -87,9 +89,13 @@ private const val DEFAULT_PORT = "9001"
 1. Launch the app on your Android device.
 2. Enter the Pi IP address in the `Raspberry Pi host` field.
 3. Enter the port number in the `Port` field.
-4. Tap an LED on the board preview to send the command to the Pi.
+4. The app queries the board state on launch using the saved host and port. After entering
+   or changing them, tap **Sync board** to fetch the current state. Tap an LED on the board
+   preview to toggle it on the Pi and then refresh the displayed state.
 
-If the network connection or server is not running correctly, the app will show an error message.
+The LEDs shown as lit on the phone reflect the server's latest `monitor` response. If the
+network connection or server is not running correctly, the app shows an error and leaves the
+current display unchanged.
 
 ## Build Instructions
 
@@ -119,7 +125,8 @@ If you are using Android Studio, you can also open the project in Android Studio
 
 - The app is designed for a local home network.
 - The Pi must be reachable from the phone over Wi-Fi or another local network connection.
-- The app sends one command per LED tap and closes the socket after each send.
+- The app sends one toggle command and then a separate `monitor` request for each LED tap.
+  The **Sync board** button sends only the `monitor` request.
 - The physical PumpkinPi board must be running the matching server logic on the Pi side.
 
 ## Project Structure

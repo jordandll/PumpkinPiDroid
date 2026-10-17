@@ -1,5 +1,6 @@
 package com.example.pumpkinpiremote
 
+import java.io.IOException
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -33,6 +34,29 @@ class LedHitTestTest {
         PumpkinLeds.all.forEach { led ->
             assertEquals(led.id, led.command)
         }
+    }
+
+    @Test
+    fun monitorResponseParsesActiveLedIds() {
+        assertEquals(
+            setOf("eyes.left", "sides.right.4"),
+            parseMonitorResponse("eyes.left\nsides.right.4"),
+        )
+    }
+
+    @Test
+    fun monitorResponseParsesNoLedsOn() {
+        assertEquals(emptySet<String>(), parseMonitorResponse("none"))
+    }
+
+    @Test(expected = IOException::class)
+    fun monitorResponseRejectsUnknownLedIds() {
+        parseMonitorResponse("eyes.left\nnot.an.led")
+    }
+
+    @Test(expected = IOException::class)
+    fun monitorResponseRejectsEmptyResponse() {
+        parseMonitorResponse("")
     }
 
     @Test
