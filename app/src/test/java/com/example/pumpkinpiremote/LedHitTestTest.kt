@@ -49,6 +49,17 @@ class LedHitTestTest {
         assertEquals(emptySet<String>(), parseMonitorResponse("none"))
     }
 
+    @Test
+    fun serverBusyWarningIsRecognized() {
+        assertTrue(isServerBusyWarning(SERVER_BUSY_WARNING))
+        assertTrue(isServerBusyWarning("prefix $SERVER_BUSY_WARNING"))
+    }
+
+    @Test
+    fun unrelatedServerResponseIsNotRecognizedAsBusyWarning() {
+        assertTrue(!isServerBusyWarning("commands accepted"))
+    }
+
     @Test(expected = IOException::class)
     fun monitorResponseRejectsUnknownLedIds() {
         parseMonitorResponse("eyes.left\nnot.an.led")

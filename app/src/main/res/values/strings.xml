@@ -8,6 +8,7 @@
     <string name="status_sent">Board state synced after toggling %1$s</string>
     <string name="status_syncing">Checking board state…</string>
     <string name="status_synced">Board state synced</string>
+    <string name="status_server_busy">WARNING: Server is busy; commands have been queued.</string>
     <string name="status_error">Could not sync with the Pi: %1$s</string>
     <string name="sync_button">Sync board</string>
     <string name="error_empty_host">Enter the Raspberry Pi host</string>

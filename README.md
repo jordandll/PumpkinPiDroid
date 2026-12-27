@@ -127,6 +127,8 @@ If you are using Android Studio, you can also open the project in Android Studio
 - The Pi must be reachable from the phone over Wi-Fi or another local network connection.
 - The app sends one toggle command and then a separate `monitor` request for each LED tap.
   The **Sync board** button sends only the `monitor` request.
+- If the server queues a command because another batch is running, the app displays the
+  server's busy warning in the status area.
 - The physical PumpkinPi board must be running the matching server logic on the Pi side.
 
 ## Project Structure

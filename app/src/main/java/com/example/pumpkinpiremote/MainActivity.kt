@@ -84,6 +84,7 @@ fun PumpkinPiRemoteApp() {
     val syncingStatus = stringResource(R.string.status_syncing)
     val syncedStatus = stringResource(R.string.status_synced)
     val errorTemplate = stringResource(R.string.status_error)
+    val serverBusyWarning = stringResource(R.string.status_server_busy)
     val emptyHostError = stringResource(R.string.error_empty_host)
     val invalidPortError = stringResource(R.string.error_invalid_port)
     var status by remember { mutableStateOf(idleStatus) }
@@ -94,6 +95,7 @@ fun PumpkinPiRemoteApp() {
         if (isBusy) return
         isBusy = true
         status = if (command == null) syncingStatus else sendingTemplate.format(command)
+        var commandWasQueued = false
         try {
             val port = portValue.toIntOrNull()?.takeIf { it in 1..65535 }
             if (hostValue.isBlank()) {
@@ -103,13 +105,21 @@ fun PumpkinPiRemoteApp() {
                 throw IllegalArgumentException(invalidPortError)
             }
 
-            if (command != null) PumpkinClient.send(hostValue, port, command)
+            if (command != null) {
+                commandWasQueued = PumpkinClient.send(hostValue, port, command)
+            }
             litIds = PumpkinClient.monitor(hostValue, port)
-            status = if (command == null) syncedStatus else sentTemplate.format(command)
+            status = when {
+                commandWasQueued -> serverBusyWarning
+                command == null -> syncedStatus
+                else -> sentTemplate.format(command)
+            }
         } catch (e: IOException) {
-            status = errorTemplate.format(e.message ?: e.javaClass.simpleName)
+            val error = errorTemplate.format(e.message ?: e.javaClass.simpleName)
+            status = if (commandWasQueued) "$serverBusyWarning\n$error" else error
         } catch (e: IllegalArgumentException) {
-            status = errorTemplate.format(e.message ?: e.javaClass.simpleName)
+            val error = errorTemplate.format(e.message ?: e.javaClass.simpleName)
+            status = if (commandWasQueued) "$serverBusyWarning\n$error" else error
         } finally {
             isBusy = false
         }

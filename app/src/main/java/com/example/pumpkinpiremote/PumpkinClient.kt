@@ -5,6 +5,10 @@ import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.net.InetSocketAddress
 import java.net.Socket
+import java.net.SocketTimeoutException
+
+internal const val SERVER_BUSY_WARNING =
+    "WARNING: Server is busy; commands have been queued."
 
 /**
  * TCP client matching RemoteRPi `PumpkinPi/server.py`: each request uses one
@@ -13,14 +17,28 @@ import java.net.Socket
 object PumpkinClient {
     private const val TIMEOUT_MS = 2_000
 
-    suspend fun send(host: String, port: Int, command: String) {
-        withContext(Dispatchers.IO) {
+    suspend fun send(host: String, port: Int, command: String): Boolean {
+        return withContext(Dispatchers.IO) {
             Socket().use { socket ->
                 socket.soTimeout = TIMEOUT_MS
                 socket.connect(InetSocketAddress(host.trim(), port), TIMEOUT_MS)
                 val bytes = command.toByteArray(Charsets.UTF_8)
                 socket.getOutputStream().write(bytes)
                 socket.getOutputStream().flush()
+
+                val response = StringBuilder()
+                val buffer = ByteArray(256)
+                try {
+                    while (true) {
+                        val count = socket.getInputStream().read(buffer)
+                        if (count == -1) break
+                        response.append(String(buffer, 0, count, Charsets.UTF_8))
+                        if (isServerBusyWarning(response.toString())) return@use true
+                    }
+                } catch (_: SocketTimeoutException) {
+                    // A normal command may not produce a response.
+                }
+                isServerBusyWarning(response.toString())
             }
         }
     }
@@ -39,6 +57,9 @@ object PumpkinClient {
             }
         }
 }
+
+internal fun isServerBusyWarning(response: String): Boolean =
+    SERVER_BUSY_WARNING in response
 
 internal fun parseMonitorResponse(response: String): Set<String> {
     val body = response.trim()
